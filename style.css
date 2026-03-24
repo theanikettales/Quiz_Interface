@@ -1,0 +1,307 @@
+/* ================================================
+   Project : Interactive Quiz Website — QuizWave
+   File    : style.css
+   Purpose : All styling, layout, and animations
+   ================================================ */
+
+/* ---------- CSS VARIABLES ---------- */
+:root {
+  --bg:        #0f0f1a;
+  --card-bg:   #1a1a2e;
+  --primary:   #6c63ff;
+  --accent:    #ff6584;
+  --success:   #43e97b;
+  --warning:   #f7971e;
+  --text:      #e8e8f0;
+  --muted:     #8888aa;
+  --border:    #2e2e4a;
+  --radius:    16px;
+  --shadow:    0 8px 40px rgba(0,0,0,0.45);
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* subtle animated gradient background */
+  background: linear-gradient(135deg, #0f0f1a 0%, #16213e 50%, #0f3460 100%);
+  background-size: 300% 300%;
+  animation: bgShift 12s ease infinite;
+}
+
+@keyframes bgShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- HEADER ---------- */
+.site-header {
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+}
+
+.logo {
+  font-family: var(--font-head);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--primary); }
+
+.tagline {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.3rem;
+}
+
+/* ---------- MAIN & CARD ---------- */
+main {
+  width: 100%;
+  max-width: 640px;
+  padding: 1rem 1.2rem 2rem;
+  flex: 1;
+}
+
+.card {
+  display: none;             /* hidden by default */
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.4rem 2rem;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.4s ease;
+}
+
+.card.active { display: block; } /* shown when active */
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- START SCREEN ---------- */
+.intro-icon {
+  font-size: 3rem;
+  margin-bottom: 0.8rem;
+}
+
+h1 {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.intro-text {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 1.4rem;
+}
+
+.rules {
+  list-style: none;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.rules li {
+  background: rgba(108,99,255,0.1);
+  border: 1px solid rgba(108,99,255,0.25);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- PROGRESS BAR ---------- */
+.progress-wrap {
+  background: var(--border);
+  border-radius: 99px;
+  height: 6px;
+  margin-bottom: 1.4rem;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* ---------- QUESTION META ---------- */
+.question-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+/* ---------- QUESTION TEXT ---------- */
+.question-text {
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  margin-bottom: 1.6rem;
+  color: #fff;
+}
+
+/* ---------- OPTIONS ---------- */
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.option-btn {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.85rem 1.1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover state */
+.option-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: rgba(108,99,255,0.12);
+  transform: translateX(4px);
+}
+
+/* Selected state */
+.option-btn.selected {
+  border-color: var(--primary);
+  background: rgba(108,99,255,0.2);
+  color: #fff;
+}
+
+/* Correct answer highlight */
+.option-btn.correct {
+  border-color: var(--success);
+  background: rgba(67,233,123,0.15);
+  color: var(--success);
+}
+
+/* Wrong answer highlight */
+.option-btn.wrong {
+  border-color: var(--accent);
+  background: rgba(255,101,132,0.15);
+  color: var(--accent);
+}
+
+/* Disable all options after answering */
+.option-btn:disabled { cursor: not-allowed; }
+
+/* ---------- ALERT MESSAGE ---------- */
+.alert-msg {
+  color: var(--accent);
+  font-size: 0.88rem;
+  min-height: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-row {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  padding: 0.75rem 1.7rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+.btn:active { transform: translateY(0px);  opacity: 0.9; }
+
+/* Primary – purple */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #9b59b6);
+  color: #fff;
+}
+
+/* Accent – pink/red (Submit) */
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent), #e84393);
+  color: #fff;
+}
+
+/* ---------- RESULT SCREEN ---------- */
+.result-emoji   { font-size: 4rem; margin-bottom: 0.6rem; }
+.result-heading {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.result-score {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.result-message {
+  font-size: 1rem;
+  margin-bottom: 1.6rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.result-bar-wrap {
+  background: var(--border);
+  border-radius: 99px;
+  height: 10px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.result-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 1s ease;
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  text-align: center;
+  padding: 1.2rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* ---------- RESPONSIVE (mobile) ---------- */
+@media (max-width: 480px) {
+  .card        { padding: 1.6rem 1.2rem; }
+  h1           { font-size: 1.6rem; }
+  .question-text { font-size: 1.1rem; }
+  .btn         { padding: 0.65rem 1.2rem; font-size: 0.9rem; }
+}
